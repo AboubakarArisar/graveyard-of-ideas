@@ -18,7 +18,7 @@ document.addEventListener('click',e=>{
  else if(link?.closest('#receipts'))track('commit')
  else if(link?.hostname==='aboubakarisar.tech')track('portfolio')
 })
-let audio,master,on=false,timer,bar=0
+let audio,master,on=true,timer,bar=0
 function tone(hz,duration,level,delay=0,attack=.025,type='sine'){
  const start=audio.currentTime+delay
  const osc=audio.createOscillator(),gain=audio.createGain()
@@ -30,7 +30,7 @@ function tone(hz,duration,level,delay=0,attack=.025,type='sine'){
  osc.start(start);osc.stop(start+duration+.05)
 }
 function ding(f=440){
- if(!on||document.hidden)return
+ if(!master||!on||document.hidden)return
  const notes=({330:[293.66,220,146.83],660:[440,554.37,659.25,880],520:[659.25,987.77],800:[880,659.25,880],480:[392,493.88],185:[146.83,110]})[f]||[440,659.25]
  notes.forEach((n,i)=>{tone(n,1.35,.112,i*.115);tone(n*2.01,.52,.026,i*.115)})
 }
@@ -68,7 +68,13 @@ $('sound').onclick=()=>{
  if(on){track('sound');ding()}
  }catch{$('sound').textContent='Audio unavailable'}
 }
-document.addEventListener('visibilitychange',syncSound)
+function startSound(event){
+ if(!on||document.hidden||audio?.state==='running'||event?.target===$('sound'))return
+ try{if(!audio)setup();syncSound()}catch{on=false;$('sound').textContent='Audio unavailable';$('sound').setAttribute('aria-pressed','false')}
+}
+for(const type of ['click','keydown','pointerup'])document.addEventListener(type,startSound,true)
+document.addEventListener('visibilitychange',()=>audio?syncSound():startSound())
+startSound()
 let pets=0
 $('boo').onclick=()=>{$('secret').textContent=['Boo!','Bas kal finish karunga. (Tomorrow, I swear.)','Achievement unlocked: emotional support ghost.'][pets++%3];ding(800)}
 for(let i=0;i<20;i++){const dot=document.createElement('i');dot.style.cssText='left:'+Math.random()*100+'%;top:'+(42+Math.random()*51)+'%;animation-delay:-'+Math.random()*5+'s';$('sky').append(dot)}
