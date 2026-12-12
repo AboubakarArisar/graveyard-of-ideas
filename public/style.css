@@ -111,3 +111,35 @@ blockquote{font:italic 32px/1.15 Georgia;margin:8px 0 12px;overflow-wrap:anywher
 dialog .plate{aspect-ratio:4;background-size:100% auto}
 dialog .actions button{gap:7px}
 @media(max-width:600px){#shuffle,#evidence{font-size:12px;margin-right:4px;padding:11px 12px}.actions>*{padding-inline:15px}}
+
+/* The burial grounds */
+#rows,#links,#rank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 26px;margin:32px auto}
+#rank>a{grid-column:1/-1}
+.monument{--metal:#ecc283;--rock:#263632;--edge:#907957;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:stretch;padding:8px 8px 0;min-width:0;color:var(--paper);background:linear-gradient(158deg,var(--rock),#0d1b19 82%);border:1px solid var(--edge);border-radius:50% 50% 6px 6px / 24% 24% 6px 6px;text-align:center;box-shadow:inset 0 0 0 4px #0a1616,inset 0 0 0 5px #ffffff18,0 6px #182422,0 8px var(--edge),0 14px 25px #0006;transform:perspective(950px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .22s,box-shadow .3s}
+.monument[data-category="Almost alive"]{--metal:#92e7b6;--rock:#234938;--edge:#568b74}
+.monument[data-category="Lab"]{--metal:#c9bcf5;--rock:#33384a;--edge:#736b8c}
+.monument[data-category="Classified"]{--metal:#bfcfdd;--rock:#283039;--edge:#586b78}
+.monument[data-category="Retired"]{--metal:#f1ab86;--rock:#443329;--edge:#996950}
+.monument[data-category="Survivor"]{--metal:#ffda8b;--rock:#67471c;--edge:#c99040}
+.monument:hover,.monument:focus-visible{color:var(--paper);transform:perspective(950px) translateY(-5px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 0 28px color-mix(in srgb,var(--metal) 17%,transparent),0 6px #16211e,0 8px var(--metal)}
+.mural,.portrait{position:relative;display:block;aspect-ratio:1.49;overflow:hidden;isolation:isolate}
+.mural{border-radius:50% 50% 0 0 / 52% 52% 0 0}
+.mural:before,.portrait:before{content:'';position:absolute;inset:-2%;background:url(atlas.png) var(--col) var(--lineY)/300% 600%;transition:transform .65s;z-index:-1}
+.relic .mural:before,.portrait.relic:before{background-image:url(relics.png);background-size:300% 300%}
+.monument:hover .mural:before{transform:scale(1.06)}
+.mural:after{content:'';position:absolute;inset:28% -40% 0;background:radial-gradient(ellipse at 40% 76%,#d4e7dc59,transparent 36%),radial-gradient(ellipse at 74% 80%,#bcdcc538,transparent 32%);animation:drift 9s ease-in-out infinite alternate;opacity:.42}
+.monument:nth-child(even) .mural:after{animation-delay:-5s}
+@keyframes drift{from{translate:-14%}to{translate:15%}}
+.inscription{align-self:center;margin:-15px 0 13px;z-index:1;border:1px solid var(--edge);padding:6px 15px;color:var(--metal);background:#0b1919;font-size:10px;letter-spacing:.19em;line-height:1.6;border-radius:2px}
+.engraved{font:normal clamp(23px,2vw,29px)/1.12 Georgia,serif;letter-spacing:-.035em;text-shadow:0 2px 1px #000;overflow-wrap:anywhere;padding:0 10px;text-wrap:balance}
+.lifespan{font:13px/1.5 Consolas,monospace;color:#becbc3;margin:8px 0}
+.epitaph{font:italic 19px/1.25 Georgia;color:var(--metal);margin:8px 15px 0;overflow-wrap:anywhere}
+.tale{font-size:15px;line-height:1.5;color:#d1dbd5;padding:11px 17px 22px;text-wrap:pretty}
+.tally{margin:auto 11px 0;display:flex;justify-content:space-between;align-items:center;gap:5px;padding:15px 3px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--metal)}
+.tally span{white-space:nowrap}.tally b{font-weight:600}.inspect{font-weight:600}
+.tally u{display:inline-block;position:relative;width:6px;height:9px;background:#e5cfaa;margin-right:7px}
+.tally u:before{content:'';position:absolute;width:5px;height:7px;left:1px;top:-9px;transform:rotate(30deg);border-radius:100% 0 60% 50%;background:#ffb655;animation:flicker 1.6s infinite}
+.monument:is(:hover,.burning) u:before{box-shadow:0 0 12px 4px #ff982c;background:#fff3a6}
+.portrait{width:min(270px,80%);margin:0 auto 18px;border-radius:50% 50% 6px 6px / 60% 60% 6px 6px;border:1px solid #a38253}
+@media(max-width:1040px){#rows,#links,#rank{grid-template-columns:repeat(2,minmax(0,1fr));gap:35px 20px}}
+@media(max-width:680px){#rows,#links,#rank{grid-template-columns:minmax(0,1fr);max-width:410px}.engraved{font-size:26px}.tally{font-size:12px}.portrait{max-width:205px}}

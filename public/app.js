@@ -90,17 +90,59 @@ async function init(){
  options(language,'All languages',plots.map(p=>p.language).filter(Boolean).sort())
  options(year,'All years',plots.flatMap(p=>p.dates.map(d=>+d.slice(0,4))).flatMap((a,i,arr)=>i%2?[]:Array.from({length:arr[i+1]-a+1},(_,j)=>a+j)).sort().reverse())
  options(category,'All categories',list.map(p=>p.category))
- let limit=8,filtered,current,counts={},local=true,busy=false,offline=false
+ let limit=9,filtered,current,counts={},local=true,busy=false,offline=false
  let memory={}
  try{window.localStorage.setItem('graveCheck','1');window.localStorage.removeItem('graveCheck');memory=window.localStorage}catch{}
  let visitor=memory.graveVisitor||crypto.randomUUID?.()||'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>Math.floor(Math.random()*16).toString(16))
  memory.graveVisitor=visitor
  const key=(p,k)=>k+':'+p.name
  const score=(p,k='vote')=>counts[key(p,k)]||0
- function row(p,rank){
- const b=document.createElement('button');b.className='row'
- b.innerHTML='<div class="stone">'+(rank||'✝')+'</div><strong>'+p.name+'</strong><span>'+years(p)+'</span><span>'+(p.language||'')+'</span><small>'+(rank?score(p)+' votes':p.category)+'</small> ↗'
- b.onclick=()=>openPlot(p);return b
+ function paintCard(el,tile,gold){
+ el.classList.toggle('relic',gold)
+ el.style.setProperty('--col',(tile%3)*50+'%')
+ el.style.setProperty('--lineY',Math.floor(tile/3)*(gold?50:20)+'%')
+ }
+ function tile(p,place){
+ const live=!!p.url, sealed=p.category==='Classified'
+ const b=document.createElement(live?'a':'button')
+ b.className='monument'
+ b.dataset.category=p.category
+ if(live){b.href='https://'+p.url;b.target='_blank';b.rel='noopener'}
+ else b.onclick=()=>openPlot(p)
+ paintCard(b,sealed?8:p.art??0,live||sealed)
+ function part(tag,cls,value){
+ const el=document.createElement(tag);el.className=cls;el.textContent=value;b.append(el);return el
+ }
+ const title=p.name.replace(/^🔒\s*/,'')
+ part('span','mural','').setAttribute('aria-hidden','true')
+ part('small','inscription',place?'№ '+place+'  ·  Revival':p.category)
+ part('strong','engraved',title)
+ if(!live&&!sealed)part('span','lifespan',[years(p),p.language].filter(Boolean).join('  ·  '))
+ if(p.commits)part('span','epitaph','“'+p.commits[0].message+'”')
+ part('span','tale',p.cause)
+ const foot=part('span','tally','')
+ if(sealed||live)foot.textContent=live?'Visit project ↗':'Read sealed record  →'
+ else{
+ b.dataset.slug=p.name
+ foot.innerHTML='<span><u aria-hidden="true"></u><b></b> candles</span><span>↟ <b></b> votes</span><span class="inspect">Read →</span>'
+ updateCard(b,p)
+ }
+ if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+ b.onpointermove=e=>{
+ const r=b.getBoundingClientRect()
+ b.style.setProperty('--rx',(0.5-(e.clientY-r.top)/r.height)*6+'deg')
+ b.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*7+'deg')
+ }
+ b.onpointerleave=()=>{b.style.removeProperty('--rx');b.style.removeProperty('--ry')}
+ }
+ return b
+ }
+ function updateCard(b,p){
+ const [c,v]=b.querySelectorAll('.tally b')
+ c.textContent=score(p,'candle');v.textContent=score(p)
+ c.nextSibling.textContent=score(p,'candle')===1?' candle':' candles'
+ v.nextSibling.textContent=score(p)===1?' vote':' votes'
+ b.classList.toggle('burning',score(p,'candle')>0)
  }
  let pick=1
  function confession(){
@@ -130,12 +172,12 @@ async function init(){
  function render(){
  filtered=list.filter(p=>(!language.value||p.language===language.value)&&(!year.value||p.dates&&+year.value>=+p.dates[0].slice(0,4)&&+year.value<=+p.dates[1].slice(0,4))&&(!category.value||p.category===category.value)&&[p.name,p.skill,p.cause,p.commits?.map(c=>c.message).join(" "),p.language,p.category].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
  $('count').textContent=filtered.length?Math.min(limit,filtered.length)+' / '+filtered.length+' plots':'No ghosts found'
- $('rows').replaceChildren(...filtered.slice(0,limit).map(p=>row(p)))
+ $('rows').replaceChildren(...filtered.slice(0,limit).map(p=>tile(p)))
  $('more').hidden=filtered.length<=limit
  }
- for(let el of [search,language,year,category])el.oninput=()=>{limit=8;render()}
- $('clear').onclick=()=>{for(let el of [search,language,year,category])el.value='';limit=8;render()}
- $('more').onclick=()=>{limit+=10;render()}
+ for(let el of [search,language,year,category])el.oninput=()=>{limit=9;render()}
+ $('clear').onclick=()=>{for(let el of [search,language,year,category])el.value='';limit=9;render()}
+ $('more').onclick=()=>{limit+=9;render()}
  const modal=document.querySelector('dialog')
  function buttons(){
  for(let k of ['vote','candle']){
@@ -145,7 +187,7 @@ async function init(){
  }
  }
  function openPlot(p){
- current=p;if(p.commits)track('open',p.name);ding(330);$('picture').style.backgroundPosition='center '+(p.category==='Lab'?'100%':p.category==='Almost alive'||p.category==='Retired'?'0%':'50%')
+ current=p;if(p.commits)track('open',p.name);ding(330);paintCard($('picture'),p.art??8,!p.commits)
  $('meta').textContent=[years(p),p.language,p.category].filter(Boolean).join(' · ')
  for(let k of ['name','cause','skill'])$(k).textContent=p[k]
  const proof=$('receipts');proof.replaceChildren();proof.hidden=!p.commits
@@ -175,10 +217,11 @@ async function init(){
  $('dig').onclick=()=>{track('dig');ding(185);let pool=filtered.filter(p=>p.dates&&p!==current);if(!pool.length)pool=plots;openPlot(pool[Math.floor(Math.random()*pool.length)])}
  const statusText=()=>offline?'Voting unavailable. Reload to retry.':local?'Demo · Counts saved in this browser only.':'Community totals · One of each per browser.'
  function rank(){
+ for(const b of $('rows').querySelectorAll('[data-slug]'))updateCard(b,plots.find(p=>p.name===b.dataset.slug))
  markers.forEach((b,i)=>b.classList.toggle('burning',score(plots[i],'candle')>0))
  let top=plots.filter(p=>score(p)).sort((a,b)=>score(b)-score(a)).slice(0,5)
  $('mode').textContent=statusText()
- $('rank').replaceChildren(...top.map((p,i)=>row(p,i+1)))
+ $('rank').replaceChildren(...top.map((p,i)=>tile(p,i+1)))
  if(!top.length)$('rank').innerHTML='<a href="#plots">No votes yet. Pick the first comeback ↑</a>'
  }
  async function request(payload){
@@ -199,9 +242,7 @@ async function init(){
  }
  render()
  $('safe').textContent=data.links.length+' public picks from '+data.portfolio+' portfolio projects. The rest stay off the tour.'
- for(let [name,desc,url] of data.links){
- let a=document.createElement('a');a.className='row';a.href='https://'+url;a.target='_blank';a.rel='noopener';a.innerHTML='<strong>'+name+'</strong><span>'+desc+'</span> ↗';$('links').append(a)
- }
+ for(const [name,cause,url,art] of data.links)$('links').append(tile({name,cause,url,art,category:'Survivor'}))
  const m=data.metrics
  $('figures').innerHTML=[[m.median+' days','Median commit span'],[m.single,'One-day histories'],[data.portfolioNames,'Repos named after portfolios']].map(([num,label])=>'<div><strong>'+num+'</strong>'+label+'</div>').join('')
  
