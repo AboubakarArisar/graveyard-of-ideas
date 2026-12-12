@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Visitor log · The Graveyard of My Ideas</title><link rel="icon" href="/ghost.svg"><link rel="stylesheet" href="/style.css">
+<style>
+main{max-width:980px}nav{padding-inline:0}h1{font-size:clamp(48px,7vw,88px);margin-top:10px}h2{font-size:32px;margin-top:42px}#summary{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);padding:22px 0;gap:18px}strong{font:36px Georgia;color:var(--gold);display:block}#summary span{font-size:14px;color:#cfdbd3}#week{display:flex;gap:8px;height:185px;align-items:end}#week div{flex:1;text-align:center;color:#dbdfd6;font-size:12px}#week b{display:block;background:#d5ac72;border-radius:5px 5px 0 0;margin:5px auto;width:65%}#week div:last-child b{background:#93cdba}article{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px;padding:11px 0;overflow-wrap:anywhere}article b{color:var(--gold)}#note{font-size:14px}#refresh{color:var(--gold)}@media(max-width:620px){#summary{grid-template-columns:1fr 1fr}#week{gap:3px}nav>a{font-size:16px}}
+</style></head><body><main><nav><a href="/">← Back to the graveyard</a><button id="refresh">Refresh ↻</button></nav>
+<small>The caretaker’s ledger</small><h1>Visitor <em>log</em></h1>
+<p id="status" role="status">Counting footsteps…</p><div id="summary"></div>
+<h2>Daily visitors</h2><div id="week"></div><p id="note">Last seven days, UTC. Visitors are estimated once per browser per day using a local date stamp. Clearing storage or using multiple devices affects the count.</p>
+<h2>Most visited graves</h2><div id="popular"></div>
+<h2>All-time activity</h2><div id="activity"></div>
+<details><summary>What gets counted?</summary><p>Only daily totals and public project opens are recorded for analytics. No IP addresses, browser IDs, search terms or referral URLs are saved in the analytics table. Do Not Track and Global Privacy Control opt out. Voting uses a separate browser ID to prevent duplicates. Votes and candles include activity before analytics started. Refreshes count as views.</p></details></main>
+<script>
+const el=id=>document.getElementById(id)
+function item(parent,tag,label){const node=document.createElement(tag);node.textContent=label;parent.append(node);return node}
+function row(parent,label,value){item(item(el(parent),'article',label),'b',value)}
+async function get(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error();return r.json()}
+async function load(){
+ el('refresh').disabled=true
+ try{
+ const [{days,day},{counts}]=await Promise.all([get('/api/analytics'),get('/api/tribute')])
+ const all={},today=days[day]||{}
+ for(const d of Object.values(days))for(const [k,v] of Object.entries(d))all[k]=(all[k]||0)+v
+ const sum=(o,p)=>Object.entries(o).reduce((s,[k,v])=>s+(k.startsWith(p)?v:0),0)
+ for(const id of ['summary','week','popular','activity'])el(id).replaceChildren()
+ for(const [n,l] of [[today.visitors,'Visitors today'],[today.view,'Views today'],[all.view,'Total views'],[sum(all,'open:'),'Graves opened']]){
+ const box=item(el('summary'),'div','');item(box,'strong',n||0);item(box,'span',l)
+ }
+ const dates=Array.from({length:7},(_,i)=>new Date(Date.parse(day)-(6-i)*86400000).toISOString().slice(0,10))
+ const peak=Math.max(1,...dates.map(d=>days[d]?.visitors||0))
+ for(const date of dates){
+ const n=days[date]?.visitors||0,bar=item(el('week'),'div',n)
+ item(bar,'b','').style.height=(n?Math.max(4,n*130/peak):1)+'px'
+ item(bar,'span',date.slice(5))
+ }
+ const top=Object.entries(all).filter(([k])=>k.startsWith('open:')).sort((a,b)=>b[1]-a[1]).slice(0,8)
+ if(!top.length)el('popular').textContent='No graves opened yet.'
+ for(const [k,v] of top)row('popular',k.slice(5),v)
+ for(const [k,l] of Object.entries({dig:'Random digs',sound:'Sound turned on',commit:'GitHub commit clicks',survivor:'Survivor link clicks',portfolio:'Portfolio clicks'}))row('activity',l,all[k]||0)
+ row('activity','Candles lit',sum(counts,'candle:'));row('activity','Revival votes',sum(counts,'vote:'))
+ el('status').textContent='Public totals · '+day+' UTC · Updated '+new Date().toLocaleTimeString()
+ }catch{el('status').textContent='Could not refresh counts. Try again.'}
+ finally{el('refresh').disabled=false}
+}
+el('refresh').onclick=load;load()
+</script></body></html>

@@ -36,3 +36,7 @@ On 12 December 2026 my [GitHub account](https://github.com/AboubakarArisar) had 
 GitHub language searches returned 62 JavaScript and 45 TypeScript matches. Across 101 public histories with two usable endpoints, I counted calendar days inclusively between the earliest and latest indexed commit dates. Median 7, average 123, 31 single-day spans. Nine last commits fell in November 2026. Imported history and later README edits can stretch the average. The oldest last commit in this sample belonged to pindaricoders on 8 March 2023. That doesn't tell us why work stopped. Categories and causes are editorial jokes. The dates are the evidence.
 
 Made in Pakistan by [Abou Bakar Arisar](https://aboubakarisar.tech).
+
+## Visitor log and audio
+
+Open /analytics on the Worker to see aggregate counters. The browser sends event types and public slugs only. The once-per-day estimate uses a local UTC date stamp. Traffic totals live in a separate SQLite Durable Object. GPC and DNT suppress analytics. The Web Audio soundtrack starts only on request and pauses in background tabs. The local Node demo does not supply Cloudflare analytics.
