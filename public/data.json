@@ -1,0 +1,452 @@
+{
+  "public": 107,
+  "classified": 64,
+  "portfolio": 10,
+  "metrics": {
+    "sample": 101,
+    "mean": 123,
+    "median": 7,
+    "single": 31,
+    "peak": [
+      "2026-11",
+      9
+    ]
+  },
+  "links": [
+    [
+      "CastleHub",
+      "A home for Skycastle builders to share work in progress.",
+      "castlehub.aboubakarisar.tech"
+    ],
+    [
+      "Last Light",
+      "Draw the pass. Bend the shot. Replay the goal.",
+      "lastlight.aboubakarisar.tech"
+    ],
+    [
+      "Typeverse",
+      "Eight offline typing games on one engine.",
+      "typeverse.aboubakarisar.tech"
+    ],
+    [
+      "Pindari Coders",
+      "Interactive coding labs and learning roadmaps.",
+      "pindari.dpdns.org"
+    ],
+    [
+      "Steward",
+      "One place for freelance projects and payments.",
+      "trysteward.vercel.app"
+    ],
+    [
+      "Dastakhat",
+      "Create, share and sign agreements online.",
+      "dastakhat.vercel.app"
+    ],
+    [
+      "Droplr",
+      "Nearby file transfers with automatic expiry.",
+      "droplr.aboubakarisar.tech"
+    ],
+    [
+      "NoteSwap",
+      "Earn points for notes and spend them on study material.",
+      "noteswap-sigma.vercel.app"
+    ]
+  ],
+  "tools": {
+    "Languages": "JavaScript, TypeScript, HTML, CSS, Java, Python, C++, C, Rust, Dart, Assembly, Shell",
+    "Interfaces": "React, Next.js, Remix, Preact, Tailwind CSS, Three.js, Vite, Signals, PWA",
+    "Servers": "Node.js, Express, NestJS, REST, GraphQL, WebSockets, Socket.io, WebRTC, Auth.js, JWT",
+    "Storage": "PostgreSQL, MongoDB, Redis, Prisma, Supabase, IndexedDB, Sanity, Vercel Blob",
+    "Shipping": "Git, Docker, Nginx, Vercel, Vitest, Playwright"
+  },
+  "plots": [
+    {
+      "name": "30-days-coding-challenge",
+      "category": "Buried",
+      "cause": "I spent day one writing the README. Days two through thirty are left as an exercise for the reader.",
+      "skill": "Writing a public plan forced me to break algorithm practice into daily problems.",
+      "language": "Markdown",
+      "dates": [
+        "2023-10-23",
+        "2023-10-23"
+      ],
+      "commits": [
+        {
+          "sha": "c9e0c0947186c0840940e6843f213860a0331068",
+          "message": "README.md",
+          "date": "2023-10-23"
+        },
+        {
+          "sha": "4e55ad253559996563d749f64b093e6d5831b06d",
+          "message": "Initial commit",
+          "date": "2023-10-23"
+        }
+      ]
+    },
+    {
+      "name": "Text-Editor",
+      "category": "Almost alive",
+      "cause": "I built a text editor and used two whole words to describe what changed.",
+      "skill": "I learned to separate the document being edited from the React controls around it.",
+      "language": "TypeScript",
+      "dates": [
+        "2024-08-23",
+        "2024-09-16"
+      ],
+      "commits": [
+        {
+          "sha": "2fc0ae1c6f13accbacc39ec84ffb56d4c1cd21fd",
+          "message": "changes added",
+          "date": "2024-09-16"
+        },
+        {
+          "sha": "99d0db4adcca7bc44d269afb1ff7853390b6de73",
+          "message": "changes",
+          "date": "2024-09-12"
+        }
+      ]
+    },
+    {
+      "name": "LearnBuddy",
+      "category": "Almost alive",
+      "cause": "I committed the assistant page twice. Apparently the first assistant needed an assistant.",
+      "skill": "I used TypeScript to keep a learning interface and its assistant view in sync.",
+      "language": "TypeScript",
+      "dates": [
+        "2024-07-02",
+        "2024-07-08"
+      ],
+      "commits": [
+        {
+          "sha": "c322dafcbb1c784e98614e87b5b5fa419e6f3133",
+          "message": "added assistant page",
+          "date": "2024-07-08"
+        },
+        {
+          "sha": "1862f75f06195a351bdb06b2c9cbdd7d261d82de",
+          "message": "added assistant page",
+          "date": "2024-07-08"
+        }
+      ]
+    },
+    {
+      "name": "Portfolio",
+      "category": "Buried",
+      "cause": "The initial commit also delivered the closing remarks.",
+      "skill": "I had to decide what a visitor should learn about me in ten seconds.",
+      "dates": [
+        "2023-07-10",
+        "2023-07-10"
+      ],
+      "commits": [
+        {
+          "sha": "4dec6ff1393e7a30b2cf252863f12002af9c5bd7",
+          "message": "Initial commit",
+          "date": "2023-07-10"
+        }
+      ]
+    },
+    {
+      "name": "Pagination-Component-Reactjs",
+      "category": "Lab",
+      "cause": "I built a Next button, clicked it, and landed in a different repo.",
+      "skill": "I learned to pass page state and callbacks through reusable React components.",
+      "language": "React",
+      "dates": [
+        "2024-06-10",
+        "2024-06-10"
+      ],
+      "commits": [
+        {
+          "sha": "ac27b5645b02244ec57e8ef72008297f6c940c23",
+          "message": "Reusable Pagination Component",
+          "date": "2024-06-10"
+        }
+      ]
+    },
+    {
+      "name": "Paginated-Apis",
+      "category": "Lab",
+      "cause": "I wrote the starting guide last. At least one of us knew where to begin.",
+      "skill": "I learned how page size and offsets shape an API response.",
+      "language": "JavaScript",
+      "dates": [
+        "2024-07-02",
+        "2024-07-02"
+      ],
+      "commits": [
+        {
+          "sha": "b7139102f372a91f5565d63400ba70ff6a11a142",
+          "message": "project starting guide",
+          "date": "2024-07-02"
+        }
+      ]
+    },
+    {
+      "name": "Rust",
+      "category": "Lab",
+      "cause": "Six README updates in a row. Rust gave me ownership of the documentation.",
+      "skill": "I practised ownership and borrowing without relying on a garbage collector.",
+      "language": "Rust",
+      "dates": [
+        "2024-11-05",
+        "2025-04-18"
+      ],
+      "commits": [
+        {
+          "sha": "01dcac0be321e6899ae6644432723cd9125db876",
+          "message": "Update README.md",
+          "date": "2025-04-18"
+        },
+        {
+          "sha": "e7dbae1a295146328b3fbafda0bc1977884dc65e",
+          "message": "Update README.md",
+          "date": "2025-04-16"
+        },
+        {
+          "sha": "b55545ab37775a743ccf7ae050d3ae684a08e86e",
+          "message": "Update README.md",
+          "date": "2025-03-22"
+        },
+        {
+          "sha": "4830fd25cd993d167357131f42d6f63b7931231a",
+          "message": "Update README.md",
+          "date": "2025-03-21"
+        },
+        {
+          "sha": "00436fe85d9b2a3fa6504e9679ae515f105f0c30",
+          "message": "Update README.md",
+          "date": "2025-03-19"
+        },
+        {
+          "sha": "277d40721c8bca33887b82daf81123b07e83499f",
+          "message": "Update README.md",
+          "date": "2025-03-18"
+        }
+      ]
+    },
+    {
+      "name": "dev_portfolio",
+      "category": "Buried",
+      "cause": "Even the word “fixed” has an open issue.",
+      "skill": "I practised route-based layouts and responsive styling in Remix.",
+      "language": "TypeScript",
+      "dates": [
+        "2025-01-14",
+        "2025-02-13"
+      ],
+      "commits": [
+        {
+          "sha": "b83100a7bb054cfbe30cd50f86a8a2077562cb78",
+          "message": "ui problems fixe",
+          "date": "2025-02-13"
+        }
+      ]
+    },
+    {
+      "name": "Portfolio-Nextjs",
+      "category": "Buried",
+      "cause": "I finally made it responsive. Then I stopped responding.",
+      "skill": "I tested how project layouts reflow across screen sizes.",
+      "language": "TypeScript",
+      "dates": [
+        "2024-07-19",
+        "2024-07-22"
+      ],
+      "commits": [
+        {
+          "sha": "73e92482dd2201773e1de05189ca85b00550d593",
+          "message": "responsiveness added",
+          "date": "2024-07-22"
+        }
+      ]
+    },
+    {
+      "name": "pindariBookk",
+      "category": "Almost alive",
+      "cause": "I narrowed the investigation down to the project.",
+      "skill": "I got practice modelling the same product idea in JavaScript and TypeScript.",
+      "language": "TypeScript",
+      "dates": [
+        "2024-11-28",
+        "2025-01-02"
+      ],
+      "commits": [
+        {
+          "sha": "c7be094e43e5b904ce2d365c0d95b13bbae85340",
+          "message": "changes made to project",
+          "date": "2025-01-02"
+        }
+      ]
+    },
+    {
+      "name": "OOP-Python",
+      "category": "Lab",
+      "cause": "Polymorphism in action. The same example came back as “sample” instead of “simple”.",
+      "skill": "I learned how different classes can implement the same method.",
+      "language": "Python",
+      "dates": [
+        "2024-02-11",
+        "2024-02-25"
+      ],
+      "commits": [
+        {
+          "sha": "96bc91c2b6ba0d12b67c6c7679e69e402c7624c6",
+          "message": "sample example of polymorphism in python",
+          "date": "2024-02-25"
+        },
+        {
+          "sha": "ada728511ba93ab6616b7b262306a9313c4d5148",
+          "message": "simple example of polymorphism in python",
+          "date": "2024-02-23"
+        }
+      ]
+    },
+    {
+      "name": "bash_script",
+      "category": "Lab",
+      "cause": "I automated the repetitive stuff. Starting new repos is still a manual ritual.",
+      "skill": "I practised grouping shell commands into functions and iterating over arrays.",
+      "language": "Shell",
+      "dates": [
+        "2024-12-08",
+        "2024-12-08"
+      ],
+      "commits": [
+        {
+          "sha": "67a13a707d213d313ba7120879c700958eb4db45",
+          "message": "added functions arrays in bash",
+          "date": "2024-12-08"
+        }
+      ]
+    },
+    {
+      "name": "Cpp",
+      "category": "Lab",
+      "cause": "Two years in, I checked whether the world was still there.",
+      "skill": "I learned the compile and run cycle, from source files to executables.",
+      "language": "C++",
+      "dates": [
+        "2022-12-06",
+        "2025-01-21"
+      ],
+      "commits": [
+        {
+          "sha": "d820bcb538a6b5e2da9bc533771234b66261d92e",
+          "message": "Update helloworld.cpp",
+          "date": "2025-01-21"
+        }
+      ]
+    },
+    {
+      "name": "Java-Script",
+      "category": "Lab",
+      "cause": "I could validate an email address long before I could write a launch email.",
+      "skill": "I practised string matching and learned where client-side validation falls short.",
+      "language": "JavaScript",
+      "dates": [
+        "2023-03-22",
+        "2023-12-27"
+      ],
+      "commits": [
+        {
+          "sha": "2fe2eaa4cbf72b0df7ee7cd245e4a87cbcfc25fc",
+          "message": "Email regex in js",
+          "date": "2023-12-27"
+        }
+      ]
+    },
+    {
+      "name": "myPortfolio",
+      "category": "Retired",
+      "cause": "“Portfolio done” was followed by “portfolio completed”. I needed a second opinion from myself.",
+      "skill": "I learned to take a personal site through a complete release.",
+      "language": "JavaScript",
+      "dates": [
+        "2024-01-23",
+        "2024-01-24"
+      ],
+      "commits": [
+        {
+          "sha": "2ba980ac6d867a6fcbc3e9cdffff1fce4b6283b9",
+          "message": "feat: :white_check_mark: portfolio completed",
+          "date": "2024-01-24"
+        },
+        {
+          "sha": "bacd4b28c5c41c3b0be8f70fe3553c50a94947cb",
+          "message": "Portfolio done",
+          "date": "2024-01-24"
+        }
+      ]
+    },
+    {
+      "name": "quick-fetch",
+      "category": "Almost alive",
+      "cause": "My shortest autobiography.",
+      "skill": "I learned why muxed streams matter when handling media downloads.",
+      "language": "TypeScript",
+      "dates": [
+        "2026-03-08",
+        "2026-03-09"
+      ],
+      "commits": [
+        {
+          "sha": "6e2144a1ed9b0ff17500525c62ba4f4f7135a56b",
+          "message": "again config",
+          "date": "2026-03-08"
+        },
+        {
+          "sha": "ff47f00a0f6e93dbcf349f4f1ee4e571b65f0c32",
+          "message": "updated config",
+          "date": "2026-03-08"
+        }
+      ]
+    },
+    {
+      "name": "Chat-App",
+      "category": "Retired",
+      "cause": "I said “done” twice in one day. The second time I capitalised it so I’d believe me.",
+      "skill": "I practised keeping a conversation in order as new messages arrive.",
+      "language": "Unspecified",
+      "dates": [
+        "2024-05-03",
+        "2024-05-03"
+      ],
+      "commits": [
+        {
+          "sha": "4027b6d662f3cd6b8f40572895491fb7a42eb820",
+          "message": "Chat App done",
+          "date": "2024-05-03"
+        },
+        {
+          "sha": "d4551ed857cbfbcad6b09f282ab498807408a132",
+          "message": "chat app done",
+          "date": "2024-05-03"
+        }
+      ]
+    },
+    {
+      "name": "Portfolio-React",
+      "category": "Retired",
+      "cause": "I uploaded a whole portfolio in one go. Git got the group photo and none of the childhood memories.",
+      "skill": "I learned to split a portfolio into reusable UI components.",
+      "language": "JavaScript",
+      "dates": [
+        "2023-11-27",
+        "2023-11-27"
+      ],
+      "commits": [
+        {
+          "sha": "cdd7a679b3d00acb10a3e5f36b2d9c63144077e6",
+          "message": "Add files via upload",
+          "date": "2023-11-27"
+        }
+      ]
+    }
+  ],
+  "portfolioNames": 9,
+  "js": 62,
+  "ts": 45
+}

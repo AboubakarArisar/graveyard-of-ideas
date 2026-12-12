@@ -1,0 +1,25 @@
+{
+  "name": "graveyard-of-ideas",
+  "main": "worker.js",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "POLL",
+        "class_name": "Poll"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "Poll"
+      ]
+    }
+  ]
+}
